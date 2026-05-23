@@ -1,4 +1,4 @@
-
+#Importamos las librerías que se utilizaran para realizar los cuatro procesos de manera paralela
 import os # verificar la existencia de archivos
 import time #medir los tiempos de ejecución
 import traceback #captura erroes
@@ -9,6 +9,9 @@ import pandas as pd #datos csv
 ALZ_CSV= r"C:\Users\chiol\Documents\ComputoAltoRendimiento\alzheimer\data_alzheimer.csv"
 
 #Proceso 1: olvidosalzheimer
+#En este primer proceso, definimos la funcion proceso_olvidos_alz, las columnas  Forgetfulness (olvidos) y Diagnosis (diagnostico), son binarias
+#por lo cual creamos la condicion, ya que 1, es que los pacientes presentan olvidos y ya tienen el diagnostico de Alzheimer
+#para este proceso, obtendremos el porcentaje de pacientes de nuestro dataset, que presentan olvidos y además son diagnosticados con la enfermedad
 def proceso_olvidos_alz(q, df):
     try:
         t0 = time.perf_counter()
@@ -26,12 +29,14 @@ def proceso_olvidos_alz(q, df):
         q.put(("error", "olvidos_alz", 0.0, traceback.format_exc()))
 
 #Proceso 2. modelo predictivo
+#Para este proceso, necesitaremos ciertas librerias:
 
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, roc_auc_score
+from sklearn.model_selection import train_test_split #Separar los datos en conjuntos de entrenamiento y prueba 
+from sklearn.pipeline import make_pipeline # Atuomatiza el proceso y evitar errores
+from sklearn.preprocessing import StandardScaler #Limpiar y estandarizar los datos
+from sklearn.linear_model import LogisticRegression #Algoritmo 
+from sklearn.metrics import accuracy_score, roc_auc_score #accuracy_score: Exactitud de predicciones correctas
+#roc_auc_score: metrica avanzada, mide que tan bien puede el modelo distinguir entre dos claees
 
 def proceso_modelo(q,df):
     try:
